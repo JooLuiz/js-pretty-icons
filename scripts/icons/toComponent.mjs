@@ -1,13 +1,30 @@
 import { toJsxAttribute } from "./attributes.mjs";
 
 const INDENT = "  ";
-// BaseIconSvg owns these root attributes (or they only describe the file).
-const IGNORED_ROOT_ATTRIBUTES = new Set(["width", "height", "version", "id", "class", "viewBox"]);
+// These root attributes are root-only (meaningless on a <g>), only describe the
+// file, or are owned by BaseIconSvg (sizing and accessibility), so they are dropped.
+const IGNORED_ROOT_ATTRIBUTES = new Set([
+  "width",
+  "height",
+  "version",
+  "id",
+  "class",
+  "viewBox",
+  "preserveAspectRatio",
+  "x",
+  "y",
+  "xml:space",
+  "enable-background",
+  "focusable",
+  "role",
+]);
 
 const isIgnoredRootAttribute = (name, value) =>
   IGNORED_ROOT_ATTRIBUTES.has(name) ||
   name === "xmlns" ||
   name.startsWith("xmlns:") ||
+  name.startsWith("aria-") ||
+  name.startsWith("data-") ||
   (name === "fill" && value === "none");
 
 const assertNoStyle = (element, filePath) => {

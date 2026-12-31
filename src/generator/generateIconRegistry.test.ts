@@ -150,6 +150,28 @@ describe("generate-icon-registry", () => {
     );
   });
 
+  it("drops root-only and accessibility attributes instead of wrapping them", () => {
+    writeSvg(
+      "filled.svg",
+      '<svg viewBox="0 0 16 16" preserveAspectRatio="xMidYMid meet" role="img" aria-hidden="true" focusable="false" data-name="x" fill="#000000" xmlns="http://www.w3.org/2000/svg"><path d="M0 0H1"/></svg>'
+    );
+    writeSvg(
+      "bare.svg",
+      '<svg viewBox="0 0 16 16" x="0" y="0" xml:space="preserve" enable-background="new 0 0 16 16" role="img" aria-label="bare" xmlns="http://www.w3.org/2000/svg"><path d="M0 0H1"/></svg>'
+    );
+
+    expect(runGenerator().status).toBe(0);
+
+    const filled = readGenerated("src/icons/FilledIcon.tsx");
+    expect(filled).toContain('<g fill="currentColor">');
+    ["preserveAspectRatio", "role=", "aria-hidden", "focusable", "data-name"].forEach(
+      (attribute) => {
+        expect(filled).not.toContain(attribute);
+      }
+    );
+    expect(readGenerated("src/icons/BareIcon.tsx")).not.toContain("<g");
+  });
+
   it("produces identical output when run twice", () => {
     writeSvg("sample.svg", SVGREPO_SVG);
     writeSvg("alarm.svg", SIMPLE_SVG.replace(/\n/g, "\r\n"));
