@@ -1,15 +1,21 @@
+import { forwardRef } from "react";
+
 import { iconRegistry } from "../../registry/iconRegistry";
 
 import type { PrettyIconsProps } from "../../types/prettyIcons";
 
-const PrettyIcons = ({ icon, ...iconProps }: PrettyIconsProps) => {
-  const IconComponent = iconRegistry[icon];
+const PrettyIcons = forwardRef<SVGSVGElement, PrettyIconsProps>(
+  ({ icon, ...iconProps }, ref) => {
+    const IconComponent = iconRegistry[icon];
 
-  if (!IconComponent) {
-    return null;
+    if (!IconComponent) {
+      return null;
+    }
+
+    return <IconComponent ref={ref} {...iconProps} />;
   }
+);
 
-  return <IconComponent {...iconProps} />;
-};
+PrettyIcons.displayName = "PrettyIcons";
 
 export { PrettyIcons };
