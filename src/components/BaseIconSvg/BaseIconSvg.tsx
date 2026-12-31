@@ -1,46 +1,64 @@
+import { forwardRef } from "react";
 import type { ReactNode } from "react";
 
 import { buildIconClassName } from "./buildIconClassName";
 import { resolveIconAccessibilityProps } from "./resolveIconAccessibilityProps";
 
-type BaseIconSvgProps = {
+import type { IconProps } from "../../types/shared";
+
+const DEFAULT_SIZE = 32;
+
+type BaseIconSvgProps = IconProps & {
   baseClassName: string;
   viewBox: string;
-  width?: number;
-  height?: number;
-  className?: string;
-  ariaLabel?: string;
-  title?: string;
   children: ReactNode;
 };
 
-const BaseIconSvg = ({
-  baseClassName,
-  viewBox,
-  width,
-  height,
-  className,
-  ariaLabel,
-  title,
-  children,
-}: BaseIconSvgProps) => {
-  const accessibilityProps = resolveIconAccessibilityProps({ ariaLabel, title });
+const BaseIconSvg = forwardRef<SVGSVGElement, BaseIconSvgProps>(
+  (
+    {
+      baseClassName,
+      viewBox,
+      size,
+      width,
+      height,
+      color,
+      className,
+      ariaLabel,
+      title,
+      children,
+      ...svgProps
+    },
+    ref
+  ) => {
+    const accessibilityProps = resolveIconAccessibilityProps({
+      ariaLabel: ariaLabel ?? svgProps["aria-label"],
+      title,
+    });
 
-  return (
-    <svg
-      width={width ?? 32}
-      height={height ?? 32}
-      viewBox={viewBox}
-      fill="none"
-      xmlns="http://www.w3.org/2000/svg"
-      className={buildIconClassName(baseClassName, className)}
-      {...accessibilityProps}
-    >
-      {title ? <title>{title}</title> : null}
-      {children}
-    </svg>
-  );
-};
+    // svgProps is spread last so explicit aria-*/role props win over the
+    // computed accessibility defaults.
+    return (
+      <svg
+        ref={ref}
+        width={width ?? size ?? DEFAULT_SIZE}
+        height={height ?? size ?? DEFAULT_SIZE}
+        viewBox={viewBox}
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+        color={color}
+        className={buildIconClassName(baseClassName, className)}
+        {...accessibilityProps}
+        {...svgProps}
+      >
+        {title ? <title>{title}</title> : null}
+        {children}
+      </svg>
+    );
+  }
+);
+
+BaseIconSvg.displayName = "BaseIconSvg";
 
 export type { BaseIconSvgProps };
 export { BaseIconSvg };

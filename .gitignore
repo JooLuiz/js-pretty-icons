@@ -3,3 +3,5 @@ dist
 coverage
 scripts/*
 !scripts/generate-icon-registry.mjs
+!scripts/icons/
+!scripts/migration/

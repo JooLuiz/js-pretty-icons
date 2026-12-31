@@ -1,22 +1,16 @@
-import { readFileSync } from "fs";
-import { resolve } from "path";
-import { render } from "@testing-library/react";
+import { createRef } from "react";
+import { fireEvent, render } from "@testing-library/react";
 
 import { PrettyIcons } from "./PrettyIcons";
+import { iconRegistry } from "../../registry/iconRegistry";
 
 import type { Icons } from "../../types/shared";
 
-const sharedTypesPath = resolve(__dirname, "../../types/shared.d.ts");
-const sharedTypesFile = readFileSync(sharedTypesPath, "utf-8");
-
-const iconNames = Array.from(
-  sharedTypesFile.matchAll(/\|\s*"([^"]+)"/g),
-  (iconNameMatch) => iconNameMatch[1] as Icons
-);
+const iconNames = Object.keys(iconRegistry) as Icons[];
 
 describe("PrettyIcons wrapper", () => {
-  it("loads all icon names from shared types", () => {
-    expect(iconNames.length).toBeGreaterThan(0);
+  it("loads all icon names from the registry", () => {
+    expect(iconNames).toHaveLength(217);
   });
 
   it("renders the expected component for alarm icon", () => {
@@ -46,8 +40,28 @@ describe("PrettyIcons wrapper", () => {
     expect(svgElement).toHaveAttribute("aria-label", "Expand section");
   });
 
+  it("forwards ref and rest props to the selected icon", () => {
+    const ref = createRef<SVGSVGElement>();
+    const onClick = jest.fn();
+    const { container } = render(
+      <PrettyIcons
+        icon="heart"
+        ref={ref}
+        data-testid="pretty-heart"
+        onClick={onClick}
+      />
+    );
+    const svgElement = container.querySelector("svg") as SVGSVGElement;
+
+    fireEvent.click(svgElement);
+
+    expect(ref.current).toBe(svgElement);
+    expect(svgElement).toHaveAttribute("data-testid", "pretty-heart");
+    expect(onClick).toHaveBeenCalledTimes(1);
+  });
+
   it.each(iconNames)(
-    "renders icon '%s' and forwards dimensions, color and className",
+    "renders icon '%s' and forwards size, color and className",
     (iconName) => {
       const customColor = "#ff6600";
       const customClassName = "wrapper-custom-class";
@@ -63,16 +77,13 @@ describe("PrettyIcons wrapper", () => {
       );
 
       const svgElement = container.querySelector("svg");
-      const customColorElement = container.querySelector(
-        `[stroke="${customColor}"], [fill="${customColor}"]`
-      );
 
-      expect(svgElement).toBeInTheDocument();
+      expect(svgElement).toHaveClass(`${iconName}-icon`);
       expect(svgElement).toHaveAttribute("width", "40");
       expect(svgElement).toHaveAttribute("height", "26");
+      expect(svgElement).toHaveAttribute("color", customColor);
       expect(svgElement).toHaveClass(customClassName);
       expect(svgElement).not.toHaveClass("undefined");
-      expect(customColorElement).toBeInTheDocument();
     }
   );
 });
