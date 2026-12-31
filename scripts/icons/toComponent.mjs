@@ -1,3 +1,4 @@
+import { assertSafeAttributes, assertSafeElement } from "./assertSafeNode.mjs";
 import { toJsxAttribute } from "./attributes.mjs";
 
 const INDENT = "  ";
@@ -50,6 +51,8 @@ const printNode = (node, depth, filePath) => {
   }
 
   assertNoStyle(node, filePath);
+  assertSafeElement(node, filePath);
+  assertSafeAttributes(node, filePath);
 
   const openTag = `<${node.name}${formatAttributes(node.attributes)}`;
   const childLines = node.children.flatMap((child) => printNode(child, depth + 1, filePath));
@@ -65,6 +68,7 @@ const printNode = (node, depth, filePath) => {
 // moved to a wrapper group so children still inherit them.
 const wrapRootChildren = (svgRoot, filePath) => {
   assertNoStyle(svgRoot, filePath);
+  assertSafeAttributes(svgRoot, filePath);
 
   const inheritedAttributes = Object.fromEntries(
     Object.entries(svgRoot.attributes).filter(

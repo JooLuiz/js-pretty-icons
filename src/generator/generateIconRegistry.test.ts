@@ -199,6 +199,16 @@ describe("generate-icon-registry", () => {
     expect(readGenerated("src/icons/__fixtures__/x.json")).toBe("{}");
   });
 
+  it("keeps internal use references to symbols in defs", () => {
+    writeSvg(
+      "linked.svg",
+      '<svg viewBox="0 0 1 1"><defs><symbol id="a"><path d="M0 0H1"/></symbol></defs><use href="#a"/></svg>'
+    );
+
+    expect(runGenerator().status).toBe(0);
+    expect(readGenerated("src/icons/LinkedIcon.tsx")).toContain('<use href="#linked__a" />');
+  });
+
   it.each([
     [
       "a missing viewBox",
@@ -242,7 +252,24 @@ describe("generate-icon-registry", () => {
       },
       ["src/svg/styled.svg", "unsupported style attribute on <path>"],
     ],
-  ])("fails on %s naming the file and the cause", (_, files, expectedMessages) => {
+    ...[
+      ["a script element", "<script>alert(1)</script>", "unsupported element <script>"],
+      ["a link", '<a href="javascript:alert(1)"><path d="M0 0"/></a>', "unsupported element <a>"],
+      ["an animation", '<set attributeName="href" to="x"/>', "unsupported element <set>"],
+      ["a dotted tag", "<globalThis.alert/>", "unsupported element <globalThis.alert>"],
+      ["an event handler", '<path onclick="x" d="M0 0"/>', "unsupported event attribute onclick"],
+      ["an external use", '<use href="https://x/y.svg#a"/>', "unsupported external reference href"],
+    ].map(([label, body, message]) => [
+      label,
+      { "unsafe.svg": `<svg viewBox="0 0 1 1">${body}</svg>` },
+      ["src/svg/unsafe.svg", message],
+    ]),
+    [
+      "an event handler on the root",
+      { "unsafe.svg": '<svg viewBox="0 0 1 1" onload="x"><path d="M0 0"/></svg>' },
+      ["src/svg/unsafe.svg", "unsupported event attribute onload on <svg>"],
+    ],
+  ] as [string, Record<string, string>, string[]][])("fails on %s naming the file and the cause", (_, files, expectedMessages) => {
     Object.entries(files).forEach(([fileName, contents]) => writeSvg(fileName, contents));
 
     const result = runGenerator();
