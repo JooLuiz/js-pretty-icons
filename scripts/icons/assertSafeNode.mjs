@@ -47,7 +47,18 @@ const ALLOWED_ELEMENTS = new Set([
 ]);
 
 const EVENT_ATTRIBUTE_PATTERN = /^on/i;
-const REFERENCE_ATTRIBUTES = new Set(["href", "xlink:href"]);
+const REFERENCE_ATTRIBUTE_KEYS = new Set(["href", "xlinkhref"]);
+// The lookahead sits right after `url(` so `\s*` cannot backtrack past a `#`.
+const EXTERNAL_URL_PATTERN = /url\((?!\s*['"]?\s*#)/i;
+const REACT_RESERVED_PROPS = new Set([
+  "dangerouslySetInnerHTML",
+  "ref",
+  "key",
+  "children",
+  "suppressHydrationWarning",
+  "suppressContentEditableWarning",
+  "is",
+]);
 const JSX_ATTRIBUTE_NAME_PATTERN = /^[a-zA-Z][a-zA-Z0-9-]*$/;
 
 const assertSafeElement = (node, filePath) => {
@@ -63,13 +74,32 @@ const assertSafeAttribute = (element, name, value, filePath) => {
     );
   }
 
-  if (REFERENCE_ATTRIBUTES.has(name) && !value.startsWith("#")) {
+  // Compare the JSX spelling case-insensitively: React renders `xlinkHref`,
+  // `HREF` and `xmlBase` as the same attributes as their canonical names.
+  const jsxName = toJsxAttributeName(name);
+  const key = jsxName.toLowerCase();
+
+  if (REFERENCE_ATTRIBUTE_KEYS.has(key) && !value.startsWith("#")) {
     throw new Error(
       `${filePath}: unsupported external reference ${name} on <${element.name}>`
     );
   }
 
-  if (!JSX_ATTRIBUTE_NAME_PATTERN.test(toJsxAttributeName(name))) {
+  if (key === "xmlbase") {
+    throw new Error(`${filePath}: unsupported attribute ${name} on <${element.name}>`);
+  }
+
+  if (EXTERNAL_URL_PATTERN.test(value)) {
+    throw new Error(
+      `${filePath}: unsupported external reference url() in ${name} on <${element.name}>`
+    );
+  }
+
+  if (REACT_RESERVED_PROPS.has(jsxName)) {
+    throw new Error(`${filePath}: unsupported attribute ${name} on <${element.name}>`);
+  }
+
+  if (!JSX_ATTRIBUTE_NAME_PATTERN.test(jsxName)) {
     throw new Error(`${filePath}: unsupported attribute ${name} on <${element.name}>`);
   }
 };

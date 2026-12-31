@@ -209,6 +209,16 @@ describe("generate-icon-registry", () => {
     expect(readGenerated("src/icons/LinkedIcon.tsx")).toContain('<use href="#linked__a" />');
   });
 
+  it("keeps local url() references to gradients in defs", () => {
+    writeSvg(
+      "painted.svg",
+      '<svg viewBox="0 0 1 1"><defs><linearGradient id="p"><stop offset="0"/></linearGradient></defs><path fill="url(#p)" d="M0 0"/></svg>'
+    );
+
+    expect(runGenerator().status).toBe(0);
+    expect(readGenerated("src/icons/PaintedIcon.tsx")).toContain('fill="url(#painted__p)"');
+  });
+
   it.each([
     [
       "a missing viewBox",
@@ -259,6 +269,31 @@ describe("generate-icon-registry", () => {
       ["a dotted tag", "<globalThis.alert/>", "unsupported element <globalThis.alert>"],
       ["an event handler", '<path onclick="x" d="M0 0"/>', "unsupported event attribute onclick"],
       ["an external use", '<use href="https://x/y.svg#a"/>', "unsupported external reference href"],
+      [
+        "a camelCase external use",
+        '<use xlinkHref="https://x/y.svg#a"/>',
+        "unsupported external reference xlinkHref",
+      ],
+      [
+        "an uppercase external use",
+        '<use HREF="https://x/y.svg#a"/>',
+        "unsupported external reference HREF",
+      ],
+      [
+        "an xml:base",
+        '<g xml:base="https://x/"><use href="#a"/></g>',
+        "unsupported attribute xml:base",
+      ],
+      [
+        "an external url()",
+        '<path fill="url(https://x/y.svg#p)" d="M0 0"/>',
+        "unsupported external reference url() in fill",
+      ],
+      [
+        "a reserved React prop",
+        '<path dangerouslySetInnerHTML="x" d="M0 0"/>',
+        "unsupported attribute dangerouslySetInnerHTML",
+      ],
     ].map(([label, body, message]) => [
       label,
       { "unsafe.svg": `<svg viewBox="0 0 1 1">${body}</svg>` },
