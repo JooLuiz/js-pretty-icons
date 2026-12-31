@@ -50,6 +50,8 @@ const EVENT_ATTRIBUTE_PATTERN = /^on/i;
 const REFERENCE_ATTRIBUTE_KEYS = new Set(["href", "xlinkhref"]);
 // The lookahead sits right after `url(` so `\s*` cannot backtrack past a `#`.
 const EXTERNAL_URL_PATTERN = /url\((?!\s*['"]?\s*#)/i;
+// String-form image functions load external content without any `url(` text.
+const EXTERNAL_IMAGE_FUNCTION_PATTERN = /(?:image-set|image|cross-fade|src)\s*\(/i;
 const REACT_RESERVED_PROPS = new Set([
   "dangerouslySetInnerHTML",
   "ref",
@@ -87,6 +89,24 @@ const assertSafeAttribute = (element, name, value, filePath) => {
 
   if (key === "xmlbase") {
     throw new Error(`${filePath}: unsupported attribute ${name} on <${element.name}>`);
+  }
+
+  // CSS decodes escapes before matching function names (`\75 rl(` is `url(`),
+  // so rejecting backslashes is what keeps the text checks below sound.
+  if (value.includes("\\")) {
+    throw new Error(
+      `${filePath}: unsupported escape sequence in ${name} on <${element.name}>`
+    );
+  }
+
+  if (key === "cursor") {
+    throw new Error(`${filePath}: unsupported attribute ${name} on <${element.name}>`);
+  }
+
+  if (EXTERNAL_IMAGE_FUNCTION_PATTERN.test(value)) {
+    throw new Error(
+      `${filePath}: unsupported external reference in ${name} on <${element.name}>`
+    );
   }
 
   if (EXTERNAL_URL_PATTERN.test(value)) {

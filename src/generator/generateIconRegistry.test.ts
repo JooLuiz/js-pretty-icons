@@ -290,6 +290,22 @@ describe("generate-icon-registry", () => {
         "unsupported external reference url() in fill",
       ],
       [
+        "a CSS-escaped url()",
+        '<path fill="\\75 rl(https://x/y.svg#p)" d="M0 0"/>',
+        "unsupported escape sequence in fill",
+      ],
+      ["a cursor", '<path cursor="pointer" d="M0 0"/>', "unsupported attribute cursor"],
+      [
+        "an image-set()",
+        '<path mask="image-set(&quot;https://x/c.png&quot; 1x)" d="M0 0"/>',
+        "unsupported external reference in mask",
+      ],
+      [
+        "a -webkit-image-set()",
+        '<path mask="-webkit-image-set(&quot;https://x/c.png&quot; 1x)" d="M0 0"/>',
+        "unsupported external reference in mask",
+      ],
+      [
         "a reserved React prop",
         '<path dangerouslySetInnerHTML="x" d="M0 0"/>',
         "unsupported attribute dangerouslySetInnerHTML",
