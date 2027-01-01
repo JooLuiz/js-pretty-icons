@@ -15,3 +15,4 @@ const FilterIcon = forwardRef<SVGSVGElement, IconProps>((props, ref) => (
 FilterIcon.displayName = "FilterIcon";
 
 export { FilterIcon };
+export default FilterIcon;

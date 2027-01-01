@@ -15,3 +15,4 @@ const SafariIcon = forwardRef<SVGSVGElement, IconProps>((props, ref) => (
 SafariIcon.displayName = "SafariIcon";
 
 export { SafariIcon };
+export default SafariIcon;

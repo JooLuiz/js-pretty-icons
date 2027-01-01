@@ -17,3 +17,4 @@ const ImageVariantOneIcon = forwardRef<SVGSVGElement, IconProps>((props, ref) =>
 ImageVariantOneIcon.displayName = "ImageVariantOneIcon";
 
 export { ImageVariantOneIcon };
+export default ImageVariantOneIcon;

@@ -22,3 +22,4 @@ const MailIcon = forwardRef<SVGSVGElement, IconProps>((props, ref) => (
 MailIcon.displayName = "MailIcon";
 
 export { MailIcon };
+export default MailIcon;

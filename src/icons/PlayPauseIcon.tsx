@@ -15,3 +15,4 @@ const PlayPauseIcon = forwardRef<SVGSVGElement, IconProps>((props, ref) => (
 PlayPauseIcon.displayName = "PlayPauseIcon";
 
 export { PlayPauseIcon };
+export default PlayPauseIcon;

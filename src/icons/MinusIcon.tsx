@@ -19,3 +19,4 @@ const MinusIcon = forwardRef<SVGSVGElement, IconProps>((props, ref) => (
 MinusIcon.displayName = "MinusIcon";
 
 export { MinusIcon };
+export default MinusIcon;

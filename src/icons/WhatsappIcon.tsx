@@ -15,3 +15,4 @@ const WhatsappIcon = forwardRef<SVGSVGElement, IconProps>((props, ref) => (
 WhatsappIcon.displayName = "WhatsappIcon";
 
 export { WhatsappIcon };
+export default WhatsappIcon;

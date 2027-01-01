@@ -16,3 +16,4 @@ const CloseIcon = forwardRef<SVGSVGElement, IconProps>((props, ref) => (
 CloseIcon.displayName = "CloseIcon";
 
 export { CloseIcon };
+export default CloseIcon;

@@ -18,3 +18,4 @@ const TelegramVariantOneIcon = forwardRef<SVGSVGElement, IconProps>((props, ref)
 TelegramVariantOneIcon.displayName = "TelegramVariantOneIcon";
 
 export { TelegramVariantOneIcon };
+export default TelegramVariantOneIcon;

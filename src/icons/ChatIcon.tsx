@@ -15,3 +15,4 @@ const ChatIcon = forwardRef<SVGSVGElement, IconProps>((props, ref) => (
 ChatIcon.displayName = "ChatIcon";
 
 export { ChatIcon };
+export default ChatIcon;

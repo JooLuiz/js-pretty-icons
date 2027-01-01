@@ -15,3 +15,4 @@ const NpmVariantOneIcon = forwardRef<SVGSVGElement, IconProps>((props, ref) => (
 NpmVariantOneIcon.displayName = "NpmVariantOneIcon";
 
 export { NpmVariantOneIcon };
+export default NpmVariantOneIcon;

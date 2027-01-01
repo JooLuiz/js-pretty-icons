@@ -16,3 +16,4 @@ const CopyIcon = forwardRef<SVGSVGElement, IconProps>((props, ref) => (
 CopyIcon.displayName = "CopyIcon";
 
 export { CopyIcon };
+export default CopyIcon;

@@ -15,3 +15,4 @@ const BookmarkIcon = forwardRef<SVGSVGElement, IconProps>((props, ref) => (
 BookmarkIcon.displayName = "BookmarkIcon";
 
 export { BookmarkIcon };
+export default BookmarkIcon;

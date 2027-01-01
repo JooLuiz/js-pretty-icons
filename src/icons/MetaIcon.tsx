@@ -15,3 +15,4 @@ const MetaIcon = forwardRef<SVGSVGElement, IconProps>((props, ref) => (
 MetaIcon.displayName = "MetaIcon";
 
 export { MetaIcon };
+export default MetaIcon;

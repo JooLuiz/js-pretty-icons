@@ -18,3 +18,4 @@ const DocumentVariantOneIcon = forwardRef<SVGSVGElement, IconProps>((props, ref)
 DocumentVariantOneIcon.displayName = "DocumentVariantOneIcon";
 
 export { DocumentVariantOneIcon };
+export default DocumentVariantOneIcon;

@@ -15,3 +15,4 @@ const FilterVariantOneIcon = forwardRef<SVGSVGElement, IconProps>((props, ref) =
 FilterVariantOneIcon.displayName = "FilterVariantOneIcon";
 
 export { FilterVariantOneIcon };
+export default FilterVariantOneIcon;

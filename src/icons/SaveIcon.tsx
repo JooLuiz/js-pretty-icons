@@ -19,3 +19,4 @@ const SaveIcon = forwardRef<SVGSVGElement, IconProps>((props, ref) => (
 SaveIcon.displayName = "SaveIcon";
 
 export { SaveIcon };
+export default SaveIcon;

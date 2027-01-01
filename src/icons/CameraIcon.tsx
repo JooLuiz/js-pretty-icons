@@ -16,3 +16,4 @@ const CameraIcon = forwardRef<SVGSVGElement, IconProps>((props, ref) => (
 CameraIcon.displayName = "CameraIcon";
 
 export { CameraIcon };
+export default CameraIcon;

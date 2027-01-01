@@ -16,3 +16,4 @@ const SettingsIcon = forwardRef<SVGSVGElement, IconProps>((props, ref) => (
 SettingsIcon.displayName = "SettingsIcon";
 
 export { SettingsIcon };
+export default SettingsIcon;

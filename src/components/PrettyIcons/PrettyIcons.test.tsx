@@ -2,6 +2,7 @@ import { createRef } from "react";
 import { fireEvent, render } from "@testing-library/react";
 
 import { PrettyIcons } from "./PrettyIcons";
+import * as packageIndex from "../../index";
 import { iconRegistry } from "../../registry/iconRegistry";
 
 import type { Icons } from "../../types/shared";
@@ -9,6 +10,11 @@ import type { Icons } from "../../types/shared";
 const iconNames = Object.keys(iconRegistry) as Icons[];
 
 describe("PrettyIcons wrapper", () => {
+  it("exposes PrettyIcons by name and no default export from the package root", () => {
+    expect(Object.keys(packageIndex)).not.toContain("default");
+    expect(packageIndex.PrettyIcons).toBe(PrettyIcons);
+  });
+
   it("loads all icon names from the registry", () => {
     expect(iconNames).toHaveLength(217);
   });

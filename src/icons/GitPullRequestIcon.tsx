@@ -16,3 +16,4 @@ const GitPullRequestIcon = forwardRef<SVGSVGElement, IconProps>((props, ref) => 
 GitPullRequestIcon.displayName = "GitPullRequestIcon";
 
 export { GitPullRequestIcon };
+export default GitPullRequestIcon;

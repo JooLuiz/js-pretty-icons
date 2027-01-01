@@ -15,3 +15,4 @@ const SaveVariantOneIcon = forwardRef<SVGSVGElement, IconProps>((props, ref) => 
 SaveVariantOneIcon.displayName = "SaveVariantOneIcon";
 
 export { SaveVariantOneIcon };
+export default SaveVariantOneIcon;

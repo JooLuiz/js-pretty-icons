@@ -21,3 +21,4 @@ const SkypeIcon = forwardRef<SVGSVGElement, IconProps>((props, ref) => (
 SkypeIcon.displayName = "SkypeIcon";
 
 export { SkypeIcon };
+export default SkypeIcon;

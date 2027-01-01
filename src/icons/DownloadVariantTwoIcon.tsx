@@ -17,3 +17,4 @@ const DownloadVariantTwoIcon = forwardRef<SVGSVGElement, IconProps>((props, ref)
 DownloadVariantTwoIcon.displayName = "DownloadVariantTwoIcon";
 
 export { DownloadVariantTwoIcon };
+export default DownloadVariantTwoIcon;

@@ -21,3 +21,4 @@ const AppleIcon = forwardRef<SVGSVGElement, IconProps>((props, ref) => (
 AppleIcon.displayName = "AppleIcon";
 
 export { AppleIcon };
+export default AppleIcon;

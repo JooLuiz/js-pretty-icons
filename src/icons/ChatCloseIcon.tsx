@@ -15,3 +15,4 @@ const ChatCloseIcon = forwardRef<SVGSVGElement, IconProps>((props, ref) => (
 ChatCloseIcon.displayName = "ChatCloseIcon";
 
 export { ChatCloseIcon };
+export default ChatCloseIcon;

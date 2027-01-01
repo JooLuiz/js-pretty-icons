@@ -15,3 +15,4 @@ const BellVariantOneIcon = forwardRef<SVGSVGElement, IconProps>((props, ref) => 
 BellVariantOneIcon.displayName = "BellVariantOneIcon";
 
 export { BellVariantOneIcon };
+export default BellVariantOneIcon;

@@ -15,3 +15,4 @@ const QuestionMarkIcon = forwardRef<SVGSVGElement, IconProps>((props, ref) => (
 QuestionMarkIcon.displayName = "QuestionMarkIcon";
 
 export { QuestionMarkIcon };
+export default QuestionMarkIcon;

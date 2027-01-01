@@ -19,3 +19,4 @@ const FeedIcon = forwardRef<SVGSVGElement, IconProps>((props, ref) => (
 FeedIcon.displayName = "FeedIcon";
 
 export { FeedIcon };
+export default FeedIcon;

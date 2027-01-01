@@ -15,3 +15,4 @@ const GoogleDriveIcon = forwardRef<SVGSVGElement, IconProps>((props, ref) => (
 GoogleDriveIcon.displayName = "GoogleDriveIcon";
 
 export { GoogleDriveIcon };
+export default GoogleDriveIcon;

@@ -15,3 +15,4 @@ const WifiSlashIcon = forwardRef<SVGSVGElement, IconProps>((props, ref) => (
 WifiSlashIcon.displayName = "WifiSlashIcon";
 
 export { WifiSlashIcon };
+export default WifiSlashIcon;

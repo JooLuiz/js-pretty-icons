@@ -17,3 +17,4 @@ const DiscordVariantOneIcon = forwardRef<SVGSVGElement, IconProps>((props, ref) 
 DiscordVariantOneIcon.displayName = "DiscordVariantOneIcon";
 
 export { DiscordVariantOneIcon };
+export default DiscordVariantOneIcon;

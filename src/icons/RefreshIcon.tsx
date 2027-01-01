@@ -16,3 +16,4 @@ const RefreshIcon = forwardRef<SVGSVGElement, IconProps>((props, ref) => (
 RefreshIcon.displayName = "RefreshIcon";
 
 export { RefreshIcon };
+export default RefreshIcon;

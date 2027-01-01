@@ -15,3 +15,4 @@ const AlarmVariantOneIcon = forwardRef<SVGSVGElement, IconProps>((props, ref) =>
 AlarmVariantOneIcon.displayName = "AlarmVariantOneIcon";
 
 export { AlarmVariantOneIcon };
+export default AlarmVariantOneIcon;

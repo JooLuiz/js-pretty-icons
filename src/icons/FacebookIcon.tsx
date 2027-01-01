@@ -15,3 +15,4 @@ const FacebookIcon = forwardRef<SVGSVGElement, IconProps>((props, ref) => (
 FacebookIcon.displayName = "FacebookIcon";
 
 export { FacebookIcon };
+export default FacebookIcon;

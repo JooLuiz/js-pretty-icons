@@ -15,3 +15,4 @@ const BugSlashIcon = forwardRef<SVGSVGElement, IconProps>((props, ref) => (
 BugSlashIcon.displayName = "BugSlashIcon";
 
 export { BugSlashIcon };
+export default BugSlashIcon;

@@ -15,3 +15,4 @@ const ChatDotsHorizontalIcon = forwardRef<SVGSVGElement, IconProps>((props, ref)
 ChatDotsHorizontalIcon.displayName = "ChatDotsHorizontalIcon";
 
 export { ChatDotsHorizontalIcon };
+export default ChatDotsHorizontalIcon;

@@ -15,3 +15,4 @@ const TelegramIcon = forwardRef<SVGSVGElement, IconProps>((props, ref) => (
 TelegramIcon.displayName = "TelegramIcon";
 
 export { TelegramIcon };
+export default TelegramIcon;

@@ -15,3 +15,4 @@ const EyeClosedIcon = forwardRef<SVGSVGElement, IconProps>((props, ref) => (
 EyeClosedIcon.displayName = "EyeClosedIcon";
 
 export { EyeClosedIcon };
+export default EyeClosedIcon;

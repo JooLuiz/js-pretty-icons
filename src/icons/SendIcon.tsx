@@ -15,3 +15,4 @@ const SendIcon = forwardRef<SVGSVGElement, IconProps>((props, ref) => (
 SendIcon.displayName = "SendIcon";
 
 export { SendIcon };
+export default SendIcon;

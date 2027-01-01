@@ -19,3 +19,4 @@ const LocationIcon = forwardRef<SVGSVGElement, IconProps>((props, ref) => (
 LocationIcon.displayName = "LocationIcon";
 
 export { LocationIcon };
+export default LocationIcon;

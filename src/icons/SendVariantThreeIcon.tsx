@@ -15,3 +15,4 @@ const SendVariantThreeIcon = forwardRef<SVGSVGElement, IconProps>((props, ref) =
 SendVariantThreeIcon.displayName = "SendVariantThreeIcon";
 
 export { SendVariantThreeIcon };
+export default SendVariantThreeIcon;

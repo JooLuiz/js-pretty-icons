@@ -15,3 +15,4 @@ const DiscordIcon = forwardRef<SVGSVGElement, IconProps>((props, ref) => (
 DiscordIcon.displayName = "DiscordIcon";
 
 export { DiscordIcon };
+export default DiscordIcon;

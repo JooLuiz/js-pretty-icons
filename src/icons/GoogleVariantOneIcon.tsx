@@ -15,3 +15,4 @@ const GoogleVariantOneIcon = forwardRef<SVGSVGElement, IconProps>((props, ref) =
 GoogleVariantOneIcon.displayName = "GoogleVariantOneIcon";
 
 export { GoogleVariantOneIcon };
+export default GoogleVariantOneIcon;

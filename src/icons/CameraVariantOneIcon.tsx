@@ -15,3 +15,4 @@ const CameraVariantOneIcon = forwardRef<SVGSVGElement, IconProps>((props, ref) =
 CameraVariantOneIcon.displayName = "CameraVariantOneIcon";
 
 export { CameraVariantOneIcon };
+export default CameraVariantOneIcon;

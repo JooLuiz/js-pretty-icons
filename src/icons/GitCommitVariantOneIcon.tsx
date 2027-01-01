@@ -17,3 +17,4 @@ const GitCommitVariantOneIcon = forwardRef<SVGSVGElement, IconProps>((props, ref
 GitCommitVariantOneIcon.displayName = "GitCommitVariantOneIcon";
 
 export { GitCommitVariantOneIcon };
+export default GitCommitVariantOneIcon;

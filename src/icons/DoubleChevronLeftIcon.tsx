@@ -19,3 +19,4 @@ const DoubleChevronLeftIcon = forwardRef<SVGSVGElement, IconProps>((props, ref) 
 DoubleChevronLeftIcon.displayName = "DoubleChevronLeftIcon";
 
 export { DoubleChevronLeftIcon };
+export default DoubleChevronLeftIcon;

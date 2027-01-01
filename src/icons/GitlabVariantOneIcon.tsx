@@ -15,3 +15,4 @@ const GitlabVariantOneIcon = forwardRef<SVGSVGElement, IconProps>((props, ref) =
 GitlabVariantOneIcon.displayName = "GitlabVariantOneIcon";
 
 export { GitlabVariantOneIcon };
+export default GitlabVariantOneIcon;

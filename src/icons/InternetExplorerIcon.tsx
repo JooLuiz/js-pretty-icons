@@ -15,3 +15,4 @@ const InternetExplorerIcon = forwardRef<SVGSVGElement, IconProps>((props, ref) =
 InternetExplorerIcon.displayName = "InternetExplorerIcon";
 
 export { InternetExplorerIcon };
+export default InternetExplorerIcon;

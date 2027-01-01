@@ -15,3 +15,4 @@ const ClockVariantTwoIcon = forwardRef<SVGSVGElement, IconProps>((props, ref) =>
 ClockVariantTwoIcon.displayName = "ClockVariantTwoIcon";
 
 export { ClockVariantTwoIcon };
+export default ClockVariantTwoIcon;

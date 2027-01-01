@@ -15,3 +15,4 @@ const HalfStarIcon = forwardRef<SVGSVGElement, IconProps>((props, ref) => (
 HalfStarIcon.displayName = "HalfStarIcon";
 
 export { HalfStarIcon };
+export default HalfStarIcon;

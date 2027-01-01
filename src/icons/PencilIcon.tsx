@@ -15,3 +15,4 @@ const PencilIcon = forwardRef<SVGSVGElement, IconProps>((props, ref) => (
 PencilIcon.displayName = "PencilIcon";
 
 export { PencilIcon };
+export default PencilIcon;

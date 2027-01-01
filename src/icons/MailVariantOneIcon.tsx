@@ -19,3 +19,4 @@ const MailVariantOneIcon = forwardRef<SVGSVGElement, IconProps>((props, ref) => 
 MailVariantOneIcon.displayName = "MailVariantOneIcon";
 
 export { MailVariantOneIcon };
+export default MailVariantOneIcon;

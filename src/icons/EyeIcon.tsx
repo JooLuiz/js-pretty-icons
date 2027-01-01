@@ -17,3 +17,4 @@ const EyeIcon = forwardRef<SVGSVGElement, IconProps>((props, ref) => (
 EyeIcon.displayName = "EyeIcon";
 
 export { EyeIcon };
+export default EyeIcon;

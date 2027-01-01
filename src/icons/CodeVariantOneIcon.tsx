@@ -15,3 +15,4 @@ const CodeVariantOneIcon = forwardRef<SVGSVGElement, IconProps>((props, ref) => 
 CodeVariantOneIcon.displayName = "CodeVariantOneIcon";
 
 export { CodeVariantOneIcon };
+export default CodeVariantOneIcon;

@@ -15,3 +15,4 @@ const TrashVariantOneIcon = forwardRef<SVGSVGElement, IconProps>((props, ref) =>
 TrashVariantOneIcon.displayName = "TrashVariantOneIcon";
 
 export { TrashVariantOneIcon };
+export default TrashVariantOneIcon;

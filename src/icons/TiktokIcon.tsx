@@ -15,3 +15,4 @@ const TiktokIcon = forwardRef<SVGSVGElement, IconProps>((props, ref) => (
 TiktokIcon.displayName = "TiktokIcon";
 
 export { TiktokIcon };
+export default TiktokIcon;

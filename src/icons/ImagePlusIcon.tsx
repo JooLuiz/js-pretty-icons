@@ -15,3 +15,4 @@ const ImagePlusIcon = forwardRef<SVGSVGElement, IconProps>((props, ref) => (
 ImagePlusIcon.displayName = "ImagePlusIcon";
 
 export { ImagePlusIcon };
+export default ImagePlusIcon;

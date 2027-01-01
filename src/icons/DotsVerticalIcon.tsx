@@ -17,3 +17,4 @@ const DotsVerticalIcon = forwardRef<SVGSVGElement, IconProps>((props, ref) => (
 DotsVerticalIcon.displayName = "DotsVerticalIcon";
 
 export { DotsVerticalIcon };
+export default DotsVerticalIcon;

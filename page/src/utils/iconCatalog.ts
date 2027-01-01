@@ -48,7 +48,7 @@ export const formatHumanReadableName = (exportName: string) => {
     .replace(/\b[a-z]/g, (letter) => letter.toUpperCase());
 };
 
-const NON_ICON_EXPORTS = new Set(["default", "PrettyIcons"]);
+const NON_ICON_EXPORTS = new Set(["PrettyIcons"]);
 
 // forwardRef components are objects tagged with $$typeof, not functions.
 const isComponentExport = (member: unknown) =>

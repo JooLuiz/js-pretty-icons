@@ -15,3 +15,4 @@ const PencilVariantTwoIcon = forwardRef<SVGSVGElement, IconProps>((props, ref) =
 PencilVariantTwoIcon.displayName = "PencilVariantTwoIcon";
 
 export { PencilVariantTwoIcon };
+export default PencilVariantTwoIcon;

@@ -16,3 +16,4 @@ const MessengerIcon = forwardRef<SVGSVGElement, IconProps>((props, ref) => (
 MessengerIcon.displayName = "MessengerIcon";
 
 export { MessengerIcon };
+export default MessengerIcon;

@@ -35,3 +35,4 @@ const SunVariantOneIcon = forwardRef<SVGSVGElement, IconProps>((props, ref) => (
 SunVariantOneIcon.displayName = "SunVariantOneIcon";
 
 export { SunVariantOneIcon };
+export default SunVariantOneIcon;

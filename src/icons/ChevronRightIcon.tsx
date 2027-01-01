@@ -15,3 +15,4 @@ const ChevronRightIcon = forwardRef<SVGSVGElement, IconProps>((props, ref) => (
 ChevronRightIcon.displayName = "ChevronRightIcon";
 
 export { ChevronRightIcon };
+export default ChevronRightIcon;

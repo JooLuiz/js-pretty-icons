@@ -17,3 +17,4 @@ const ExternalLinkIcon = forwardRef<SVGSVGElement, IconProps>((props, ref) => (
 ExternalLinkIcon.displayName = "ExternalLinkIcon";
 
 export { ExternalLinkIcon };
+export default ExternalLinkIcon;

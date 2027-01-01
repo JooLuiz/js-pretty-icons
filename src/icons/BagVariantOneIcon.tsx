@@ -16,3 +16,4 @@ const BagVariantOneIcon = forwardRef<SVGSVGElement, IconProps>((props, ref) => (
 BagVariantOneIcon.displayName = "BagVariantOneIcon";
 
 export { BagVariantOneIcon };
+export default BagVariantOneIcon;

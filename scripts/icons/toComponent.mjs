@@ -118,6 +118,7 @@ const toComponentSource = (entry, svgRoot) => {
     `${componentName}.displayName = "${componentName}";`,
     "",
     `export { ${componentName} };`,
+    `export default ${componentName};`,
     "",
   ].join("\n");
 };

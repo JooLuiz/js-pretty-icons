@@ -21,3 +21,4 @@ const LinkedinIcon = forwardRef<SVGSVGElement, IconProps>((props, ref) => (
 LinkedinIcon.displayName = "LinkedinIcon";
 
 export { LinkedinIcon };
+export default LinkedinIcon;

@@ -28,7 +28,7 @@ ${entries
 export { iconRegistry };
 `;
 
-const buildIndex = () => `export { default, PrettyIcons } from "./components/PrettyIcons";
+const buildIndex = () => `export { PrettyIcons } from "./components/PrettyIcons";
 export * from "./registry/iconExports";
 `;
 

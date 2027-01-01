@@ -14,10 +14,10 @@ npm install js-pretty-icons
 
 #### Recommended Usage
 
-You can import a PrettyIcon Component from "js-pretty-icons" library as a default import.
+You can import the `PrettyIcons` component from "js-pretty-icons" as a named import.
 
 ```typescript
-import PrettyIcons from "js-pretty-icons";
+import { PrettyIcons } from "js-pretty-icons";
 
 // Without custom width, height, color and className
 return <PrettyIcons icon="chevron-down" />;
@@ -36,7 +36,7 @@ return (
 
 #### Other Usage
 
-You can import the specific Icon Component from "js-pretty-icons" library as a non-default import.
+You can import the specific Icon Component from "js-pretty-icons" as a named import.
 
 ```typescript
 import { ChevronDownIcon } from "js-pretty-icons";
@@ -54,6 +54,23 @@ return (
   />
 );
 ```
+
+#### Per-icon subpath import
+
+Each icon is also available from its own subpath, as a default or a named export.
+
+```typescript
+import HeartIcon from "js-pretty-icons/icons/HeartIcon";
+// or
+import { HeartIcon } from "js-pretty-icons/icons/HeartIcon";
+```
+
+## Bundle size
+
+- `PrettyIcons` resolves the icon by name at runtime, so it ships every icon in the library.
+- Named imports (`import { HeartIcon } from "js-pretty-icons"`) and `js-pretty-icons/icons/<Name>Icon` subpaths ship only the icons you use, because the package ships one module per icon and is marked `sideEffects: false`.
+
+Prefer named or subpath imports when bundle size matters.
 
 ## Props
 

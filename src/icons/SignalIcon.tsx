@@ -15,3 +15,4 @@ const SignalIcon = forwardRef<SVGSVGElement, IconProps>((props, ref) => (
 SignalIcon.displayName = "SignalIcon";
 
 export { SignalIcon };
+export default SignalIcon;

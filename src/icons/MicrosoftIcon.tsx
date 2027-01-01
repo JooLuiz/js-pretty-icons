@@ -21,3 +21,4 @@ const MicrosoftIcon = forwardRef<SVGSVGElement, IconProps>((props, ref) => (
 MicrosoftIcon.displayName = "MicrosoftIcon";
 
 export { MicrosoftIcon };
+export default MicrosoftIcon;

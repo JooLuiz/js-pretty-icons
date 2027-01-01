@@ -18,3 +18,4 @@ const CartVariantTwoIcon = forwardRef<SVGSVGElement, IconProps>((props, ref) => 
 CartVariantTwoIcon.displayName = "CartVariantTwoIcon";
 
 export { CartVariantTwoIcon };
+export default CartVariantTwoIcon;

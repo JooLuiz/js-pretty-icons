@@ -15,3 +15,4 @@ const SunIcon = forwardRef<SVGSVGElement, IconProps>((props, ref) => (
 SunIcon.displayName = "SunIcon";
 
 export { SunIcon };
+export default SunIcon;

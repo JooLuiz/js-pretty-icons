@@ -38,3 +38,4 @@ const InternetGlobeVariantOneIcon = forwardRef<SVGSVGElement, IconProps>((props,
 InternetGlobeVariantOneIcon.displayName = "InternetGlobeVariantOneIcon";
 
 export { InternetGlobeVariantOneIcon };
+export default InternetGlobeVariantOneIcon;

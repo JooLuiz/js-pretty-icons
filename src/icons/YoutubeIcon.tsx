@@ -21,3 +21,4 @@ const YoutubeIcon = forwardRef<SVGSVGElement, IconProps>((props, ref) => (
 YoutubeIcon.displayName = "YoutubeIcon";
 
 export { YoutubeIcon };
+export default YoutubeIcon;

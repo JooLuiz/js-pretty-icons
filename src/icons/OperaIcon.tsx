@@ -15,3 +15,4 @@ const OperaIcon = forwardRef<SVGSVGElement, IconProps>((props, ref) => (
 OperaIcon.displayName = "OperaIcon";
 
 export { OperaIcon };
+export default OperaIcon;

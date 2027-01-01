@@ -15,3 +15,4 @@ const CheckCircleIcon = forwardRef<SVGSVGElement, IconProps>((props, ref) => (
 CheckCircleIcon.displayName = "CheckCircleIcon";
 
 export { CheckCircleIcon };
+export default CheckCircleIcon;

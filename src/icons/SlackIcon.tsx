@@ -15,3 +15,4 @@ const SlackIcon = forwardRef<SVGSVGElement, IconProps>((props, ref) => (
 SlackIcon.displayName = "SlackIcon";
 
 export { SlackIcon };
+export default SlackIcon;

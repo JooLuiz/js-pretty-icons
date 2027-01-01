@@ -49,6 +49,15 @@ describe("Icon components", () => {
     });
   });
 
+  it.each(fixtureEntries.map(([, { componentName }]) => componentName))(
+    "exports %s as the module default",
+    async (componentName) => {
+      const iconModule = await import(`./${componentName}`);
+
+      expect(iconModule.default).toBe(iconModule[componentName]);
+    }
+  );
+
   it.each(iconEntries)("renders %s with currentColor defaults", (usageName, IconComponent) => {
     const svgElement = renderSvg(IconComponent);
 

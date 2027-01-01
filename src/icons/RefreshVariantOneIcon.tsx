@@ -15,3 +15,4 @@ const RefreshVariantOneIcon = forwardRef<SVGSVGElement, IconProps>((props, ref) 
 RefreshVariantOneIcon.displayName = "RefreshVariantOneIcon";
 
 export { RefreshVariantOneIcon };
+export default RefreshVariantOneIcon;

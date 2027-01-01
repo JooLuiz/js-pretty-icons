@@ -21,3 +21,4 @@ const WarningCircleIcon = forwardRef<SVGSVGElement, IconProps>((props, ref) => (
 WarningCircleIcon.displayName = "WarningCircleIcon";
 
 export { WarningCircleIcon };
+export default WarningCircleIcon;

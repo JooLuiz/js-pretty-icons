@@ -15,3 +15,4 @@ const CloudDownloadVariantOneIcon = forwardRef<SVGSVGElement, IconProps>((props,
 CloudDownloadVariantOneIcon.displayName = "CloudDownloadVariantOneIcon";
 
 export { CloudDownloadVariantOneIcon };
+export default CloudDownloadVariantOneIcon;
