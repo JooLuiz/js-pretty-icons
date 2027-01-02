@@ -15,3 +15,4 @@ const CheckIcon = forwardRef<SVGSVGElement, IconProps>((props, ref) => (
 CheckIcon.displayName = "CheckIcon";
 
 export { CheckIcon };
+export default CheckIcon;

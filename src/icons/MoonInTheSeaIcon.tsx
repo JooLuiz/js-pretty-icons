@@ -16,3 +16,4 @@ const MoonInTheSeaIcon = forwardRef<SVGSVGElement, IconProps>((props, ref) => (
 MoonInTheSeaIcon.displayName = "MoonInTheSeaIcon";
 
 export { MoonInTheSeaIcon };
+export default MoonInTheSeaIcon;

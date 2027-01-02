@@ -5,3 +5,5 @@ scripts/*
 !scripts/generate-icon-registry.mjs
 !scripts/icons/
 !scripts/migration/
+!scripts/package/
+!scripts/test-package.mjs

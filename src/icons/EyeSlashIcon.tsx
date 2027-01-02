@@ -15,3 +15,4 @@ const EyeSlashIcon = forwardRef<SVGSVGElement, IconProps>((props, ref) => (
 EyeSlashIcon.displayName = "EyeSlashIcon";
 
 export { EyeSlashIcon };
+export default EyeSlashIcon;

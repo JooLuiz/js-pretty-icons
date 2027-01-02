@@ -16,3 +16,4 @@ const TerminalVariantTwoIcon = forwardRef<SVGSVGElement, IconProps>((props, ref)
 TerminalVariantTwoIcon.displayName = "TerminalVariantTwoIcon";
 
 export { TerminalVariantTwoIcon };
+export default TerminalVariantTwoIcon;

@@ -15,3 +15,4 @@ const FolderVariantTwoIcon = forwardRef<SVGSVGElement, IconProps>((props, ref) =
 FolderVariantTwoIcon.displayName = "FolderVariantTwoIcon";
 
 export { FolderVariantTwoIcon };
+export default FolderVariantTwoIcon;

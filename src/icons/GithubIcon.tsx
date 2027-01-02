@@ -21,3 +21,4 @@ const GithubIcon = forwardRef<SVGSVGElement, IconProps>((props, ref) => (
 GithubIcon.displayName = "GithubIcon";
 
 export { GithubIcon };
+export default GithubIcon;

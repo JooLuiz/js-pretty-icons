@@ -16,3 +16,4 @@ const StackoverflowIcon = forwardRef<SVGSVGElement, IconProps>((props, ref) => (
 StackoverflowIcon.displayName = "StackoverflowIcon";
 
 export { StackoverflowIcon };
+export default StackoverflowIcon;

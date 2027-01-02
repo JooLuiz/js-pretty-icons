@@ -15,3 +15,4 @@ const CalendarIcon = forwardRef<SVGSVGElement, IconProps>((props, ref) => (
 CalendarIcon.displayName = "CalendarIcon";
 
 export { CalendarIcon };
+export default CalendarIcon;

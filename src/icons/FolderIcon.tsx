@@ -15,3 +15,4 @@ const FolderIcon = forwardRef<SVGSVGElement, IconProps>((props, ref) => (
 FolderIcon.displayName = "FolderIcon";
 
 export { FolderIcon };
+export default FolderIcon;

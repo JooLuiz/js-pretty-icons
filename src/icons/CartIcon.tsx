@@ -15,3 +15,4 @@ const CartIcon = forwardRef<SVGSVGElement, IconProps>((props, ref) => (
 CartIcon.displayName = "CartIcon";
 
 export { CartIcon };
+export default CartIcon;

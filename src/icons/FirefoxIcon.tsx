@@ -15,3 +15,4 @@ const FirefoxIcon = forwardRef<SVGSVGElement, IconProps>((props, ref) => (
 FirefoxIcon.displayName = "FirefoxIcon";
 
 export { FirefoxIcon };
+export default FirefoxIcon;

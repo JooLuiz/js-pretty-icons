@@ -15,3 +15,4 @@ const DocumentVariantTwoIcon = forwardRef<SVGSVGElement, IconProps>((props, ref)
 DocumentVariantTwoIcon.displayName = "DocumentVariantTwoIcon";
 
 export { DocumentVariantTwoIcon };
+export default DocumentVariantTwoIcon;

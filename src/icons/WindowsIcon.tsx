@@ -16,3 +16,4 @@ const WindowsIcon = forwardRef<SVGSVGElement, IconProps>((props, ref) => (
 WindowsIcon.displayName = "WindowsIcon";
 
 export { WindowsIcon };
+export default WindowsIcon;

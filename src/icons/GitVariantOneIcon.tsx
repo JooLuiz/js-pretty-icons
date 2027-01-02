@@ -15,3 +15,4 @@ const GitVariantOneIcon = forwardRef<SVGSVGElement, IconProps>((props, ref) => (
 GitVariantOneIcon.displayName = "GitVariantOneIcon";
 
 export { GitVariantOneIcon };
+export default GitVariantOneIcon;

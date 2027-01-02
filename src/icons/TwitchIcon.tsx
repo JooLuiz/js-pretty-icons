@@ -21,3 +21,4 @@ const TwitchIcon = forwardRef<SVGSVGElement, IconProps>((props, ref) => (
 TwitchIcon.displayName = "TwitchIcon";
 
 export { TwitchIcon };
+export default TwitchIcon;

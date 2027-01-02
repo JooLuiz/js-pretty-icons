@@ -15,3 +15,4 @@ const MobilePhoneVariantOneIcon = forwardRef<SVGSVGElement, IconProps>((props, r
 MobilePhoneVariantOneIcon.displayName = "MobilePhoneVariantOneIcon";
 
 export { MobilePhoneVariantOneIcon };
+export default MobilePhoneVariantOneIcon;

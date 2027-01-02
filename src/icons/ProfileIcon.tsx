@@ -21,3 +21,4 @@ const ProfileIcon = forwardRef<SVGSVGElement, IconProps>((props, ref) => (
 ProfileIcon.displayName = "ProfileIcon";
 
 export { ProfileIcon };
+export default ProfileIcon;

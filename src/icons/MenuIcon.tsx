@@ -15,3 +15,4 @@ const MenuIcon = forwardRef<SVGSVGElement, IconProps>((props, ref) => (
 MenuIcon.displayName = "MenuIcon";
 
 export { MenuIcon };
+export default MenuIcon;

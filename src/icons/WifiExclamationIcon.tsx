@@ -15,3 +15,4 @@ const WifiExclamationIcon = forwardRef<SVGSVGElement, IconProps>((props, ref) =>
 WifiExclamationIcon.displayName = "WifiExclamationIcon";
 
 export { WifiExclamationIcon };
+export default WifiExclamationIcon;

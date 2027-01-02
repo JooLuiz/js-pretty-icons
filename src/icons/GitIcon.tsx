@@ -15,3 +15,4 @@ const GitIcon = forwardRef<SVGSVGElement, IconProps>((props, ref) => (
 GitIcon.displayName = "GitIcon";
 
 export { GitIcon };
+export default GitIcon;

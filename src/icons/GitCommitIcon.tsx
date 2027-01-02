@@ -15,3 +15,4 @@ const GitCommitIcon = forwardRef<SVGSVGElement, IconProps>((props, ref) => (
 GitCommitIcon.displayName = "GitCommitIcon";
 
 export { GitCommitIcon };
+export default GitCommitIcon;

@@ -18,3 +18,4 @@ const MicrosoftTeamsIcon = forwardRef<SVGSVGElement, IconProps>((props, ref) => 
 MicrosoftTeamsIcon.displayName = "MicrosoftTeamsIcon";
 
 export { MicrosoftTeamsIcon };
+export default MicrosoftTeamsIcon;

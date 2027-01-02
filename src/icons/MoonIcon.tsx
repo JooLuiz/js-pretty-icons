@@ -15,3 +15,4 @@ const MoonIcon = forwardRef<SVGSVGElement, IconProps>((props, ref) => (
 MoonIcon.displayName = "MoonIcon";
 
 export { MoonIcon };
+export default MoonIcon;

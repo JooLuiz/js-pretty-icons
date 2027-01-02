@@ -17,3 +17,4 @@ const InternetGlobeIcon = forwardRef<SVGSVGElement, IconProps>((props, ref) => (
 InternetGlobeIcon.displayName = "InternetGlobeIcon";
 
 export { InternetGlobeIcon };
+export default InternetGlobeIcon;

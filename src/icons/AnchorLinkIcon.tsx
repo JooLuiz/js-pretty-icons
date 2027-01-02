@@ -16,3 +16,4 @@ const AnchorLinkIcon = forwardRef<SVGSVGElement, IconProps>((props, ref) => (
 AnchorLinkIcon.displayName = "AnchorLinkIcon";
 
 export { AnchorLinkIcon };
+export default AnchorLinkIcon;

@@ -16,3 +16,4 @@ const CameraVariantThreeIcon = forwardRef<SVGSVGElement, IconProps>((props, ref)
 CameraVariantThreeIcon.displayName = "CameraVariantThreeIcon";
 
 export { CameraVariantThreeIcon };
+export default CameraVariantThreeIcon;

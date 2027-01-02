@@ -15,3 +15,4 @@ const SnapchatVariantOneIcon = forwardRef<SVGSVGElement, IconProps>((props, ref)
 SnapchatVariantOneIcon.displayName = "SnapchatVariantOneIcon";
 
 export { SnapchatVariantOneIcon };
+export default SnapchatVariantOneIcon;

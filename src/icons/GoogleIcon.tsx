@@ -15,3 +15,4 @@ const GoogleIcon = forwardRef<SVGSVGElement, IconProps>((props, ref) => (
 GoogleIcon.displayName = "GoogleIcon";
 
 export { GoogleIcon };
+export default GoogleIcon;

@@ -15,3 +15,4 @@ const ExclamationMarkIcon = forwardRef<SVGSVGElement, IconProps>((props, ref) =>
 ExclamationMarkIcon.displayName = "ExclamationMarkIcon";
 
 export { ExclamationMarkIcon };
+export default ExclamationMarkIcon;

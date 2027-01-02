@@ -15,3 +15,4 @@ const BitbucketIcon = forwardRef<SVGSVGElement, IconProps>((props, ref) => (
 BitbucketIcon.displayName = "BitbucketIcon";
 
 export { BitbucketIcon };
+export default BitbucketIcon;

@@ -15,3 +15,4 @@ const DockerIcon = forwardRef<SVGSVGElement, IconProps>((props, ref) => (
 DockerIcon.displayName = "DockerIcon";
 
 export { DockerIcon };
+export default DockerIcon;

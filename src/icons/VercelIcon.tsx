@@ -15,3 +15,4 @@ const VercelIcon = forwardRef<SVGSVGElement, IconProps>((props, ref) => (
 VercelIcon.displayName = "VercelIcon";
 
 export { VercelIcon };
+export default VercelIcon;

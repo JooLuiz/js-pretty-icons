@@ -15,3 +15,4 @@ const GoogleMeetIcon = forwardRef<SVGSVGElement, IconProps>((props, ref) => (
 GoogleMeetIcon.displayName = "GoogleMeetIcon";
 
 export { GoogleMeetIcon };
+export default GoogleMeetIcon;

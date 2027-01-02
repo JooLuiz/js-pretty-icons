@@ -24,3 +24,4 @@ const InstagramOldIcon = forwardRef<SVGSVGElement, IconProps>((props, ref) => (
 InstagramOldIcon.displayName = "InstagramOldIcon";
 
 export { InstagramOldIcon };
+export default InstagramOldIcon;

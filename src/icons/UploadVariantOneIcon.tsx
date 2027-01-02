@@ -16,3 +16,4 @@ const UploadVariantOneIcon = forwardRef<SVGSVGElement, IconProps>((props, ref) =
 UploadVariantOneIcon.displayName = "UploadVariantOneIcon";
 
 export { UploadVariantOneIcon };
+export default UploadVariantOneIcon;

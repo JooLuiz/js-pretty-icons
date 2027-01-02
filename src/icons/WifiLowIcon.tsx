@@ -15,3 +15,4 @@ const WifiLowIcon = forwardRef<SVGSVGElement, IconProps>((props, ref) => (
 WifiLowIcon.displayName = "WifiLowIcon";
 
 export { WifiLowIcon };
+export default WifiLowIcon;

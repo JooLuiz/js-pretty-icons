@@ -15,3 +15,4 @@ const TrashIcon = forwardRef<SVGSVGElement, IconProps>((props, ref) => (
 TrashIcon.displayName = "TrashIcon";
 
 export { TrashIcon };
+export default TrashIcon;

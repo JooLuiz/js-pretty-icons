@@ -19,3 +19,4 @@ const ChromeIcon = forwardRef<SVGSVGElement, IconProps>((props, ref) => (
 ChromeIcon.displayName = "ChromeIcon";
 
 export { ChromeIcon };
+export default ChromeIcon;

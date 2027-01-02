@@ -17,3 +17,4 @@ const InfoIcon = forwardRef<SVGSVGElement, IconProps>((props, ref) => (
 InfoIcon.displayName = "InfoIcon";
 
 export { InfoIcon };
+export default InfoIcon;

@@ -20,3 +20,4 @@ const WarningTriangleIcon = forwardRef<SVGSVGElement, IconProps>((props, ref) =>
 WarningTriangleIcon.displayName = "WarningTriangleIcon";
 
 export { WarningTriangleIcon };
+export default WarningTriangleIcon;

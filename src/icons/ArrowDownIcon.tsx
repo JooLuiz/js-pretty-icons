@@ -15,3 +15,4 @@ const ArrowDownIcon = forwardRef<SVGSVGElement, IconProps>((props, ref) => (
 ArrowDownIcon.displayName = "ArrowDownIcon";
 
 export { ArrowDownIcon };
+export default ArrowDownIcon;

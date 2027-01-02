@@ -19,3 +19,4 @@ const BraveIcon = forwardRef<SVGSVGElement, IconProps>((props, ref) => (
 BraveIcon.displayName = "BraveIcon";
 
 export { BraveIcon };
+export default BraveIcon;

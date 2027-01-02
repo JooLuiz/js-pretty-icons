@@ -15,3 +15,4 @@ const HomeIcon = forwardRef<SVGSVGElement, IconProps>((props, ref) => (
 HomeIcon.displayName = "HomeIcon";
 
 export { HomeIcon };
+export default HomeIcon;

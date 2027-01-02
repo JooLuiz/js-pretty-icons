@@ -21,3 +21,4 @@ const RedditIcon = forwardRef<SVGSVGElement, IconProps>((props, ref) => (
 RedditIcon.displayName = "RedditIcon";
 
 export { RedditIcon };
+export default RedditIcon;

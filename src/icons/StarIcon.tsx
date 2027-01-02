@@ -15,3 +15,4 @@ const StarIcon = forwardRef<SVGSVGElement, IconProps>((props, ref) => (
 StarIcon.displayName = "StarIcon";
 
 export { StarIcon };
+export default StarIcon;

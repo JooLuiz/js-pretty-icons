@@ -15,3 +15,4 @@ const MicrosoftEdgeIcon = forwardRef<SVGSVGElement, IconProps>((props, ref) => (
 MicrosoftEdgeIcon.displayName = "MicrosoftEdgeIcon";
 
 export { MicrosoftEdgeIcon };
+export default MicrosoftEdgeIcon;

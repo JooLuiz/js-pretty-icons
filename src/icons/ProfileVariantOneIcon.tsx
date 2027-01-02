@@ -33,3 +33,4 @@ const ProfileVariantOneIcon = forwardRef<SVGSVGElement, IconProps>((props, ref) 
 ProfileVariantOneIcon.displayName = "ProfileVariantOneIcon";
 
 export { ProfileVariantOneIcon };
+export default ProfileVariantOneIcon;

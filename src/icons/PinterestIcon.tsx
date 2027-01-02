@@ -21,3 +21,4 @@ const PinterestIcon = forwardRef<SVGSVGElement, IconProps>((props, ref) => (
 PinterestIcon.displayName = "PinterestIcon";
 
 export { PinterestIcon };
+export default PinterestIcon;

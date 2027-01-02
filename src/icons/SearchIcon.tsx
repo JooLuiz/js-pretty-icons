@@ -15,3 +15,4 @@ const SearchIcon = forwardRef<SVGSVGElement, IconProps>((props, ref) => (
 SearchIcon.displayName = "SearchIcon";
 
 export { SearchIcon };
+export default SearchIcon;

@@ -17,3 +17,4 @@ const SunInTheSeaIcon = forwardRef<SVGSVGElement, IconProps>((props, ref) => (
 SunInTheSeaIcon.displayName = "SunInTheSeaIcon";
 
 export { SunInTheSeaIcon };
+export default SunInTheSeaIcon;

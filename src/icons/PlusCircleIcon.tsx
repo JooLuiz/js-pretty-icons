@@ -19,3 +19,4 @@ const PlusCircleIcon = forwardRef<SVGSVGElement, IconProps>((props, ref) => (
 PlusCircleIcon.displayName = "PlusCircleIcon";
 
 export { PlusCircleIcon };
+export default PlusCircleIcon;

@@ -15,3 +15,4 @@ const TwitterIcon = forwardRef<SVGSVGElement, IconProps>((props, ref) => (
 TwitterIcon.displayName = "TwitterIcon";
 
 export { TwitterIcon };
+export default TwitterIcon;

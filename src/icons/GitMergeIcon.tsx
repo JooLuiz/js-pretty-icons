@@ -15,3 +15,4 @@ const GitMergeIcon = forwardRef<SVGSVGElement, IconProps>((props, ref) => (
 GitMergeIcon.displayName = "GitMergeIcon";
 
 export { GitMergeIcon };
+export default GitMergeIcon;

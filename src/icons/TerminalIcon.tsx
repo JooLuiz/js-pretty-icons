@@ -15,3 +15,4 @@ const TerminalIcon = forwardRef<SVGSVGElement, IconProps>((props, ref) => (
 TerminalIcon.displayName = "TerminalIcon";
 
 export { TerminalIcon };
+export default TerminalIcon;
