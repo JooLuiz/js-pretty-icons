@@ -14,10 +14,10 @@ npm install js-pretty-icons
 
 #### Recommended Usage
 
-You can import a PrettyIcon Component from "js-pretty-icons" library as a default import.
+You can import the `PrettyIcons` component from "js-pretty-icons" as a named import.
 
 ```typescript
-import PrettyIcons from "js-pretty-icons";
+import { PrettyIcons } from "js-pretty-icons";
 
 // Without custom width, height, color and className
 return <PrettyIcons icon="chevron-down" />;
@@ -36,7 +36,7 @@ return (
 
 #### Other Usage
 
-You can import the specific Icon Component from "js-pretty-icons" library as a non-default import.
+You can import the specific Icon Component from "js-pretty-icons" as a named import.
 
 ```typescript
 import { ChevronDownIcon } from "js-pretty-icons";
@@ -55,19 +55,47 @@ return (
 );
 ```
 
+#### Per-icon subpath import
+
+Each icon is also available from its own subpath, as a default or a named export.
+
+```typescript
+import HeartIcon from "js-pretty-icons/icons/HeartIcon";
+// or
+import { HeartIcon } from "js-pretty-icons/icons/HeartIcon";
+```
+
+## Bundle size
+
+- `PrettyIcons` resolves the icon by name at runtime, so it ships every icon in the library.
+- Named imports (`import { HeartIcon } from "js-pretty-icons"`) and `js-pretty-icons/icons/<Name>Icon` subpaths ship only the icons you use, because the package ships one module per icon and is marked `sideEffects: false`.
+
+Prefer named or subpath imports when bundle size matters.
+
 ## Props
 
-| Prop        | Type   | Description                                                                                       | Required |
-| ----------- | ------ | ------------------------------------------------------------------------------------------------- | -------- |
-| `icon`      | string | Icon to display (PrettyIcons only).                                                               | Yes      |
-| `width`     | number | Icon width in pixels (default: 32px).                                                             | No       |
-| `height`    | number | Icon height in pixels (default: 32px).                                                            | No       |
-| `color`     | string | Icon color (default: "#000000").                                                                  | No       |
-| `className` | string | Additional className (always includes `{icon-name}-icon`, e.g. `chevron-down-icon`).            | No       |
-| `ariaLabel` | string | Accessible label for screen readers. When omitted, the icon is treated as decorative.             | No       |
-| `title`     | string | SVG title used as an accessible name. When omitted, the icon is treated as decorative.            | No       |
+| Prop              | Type                      | Description                                                                                                  | Required |
+| ----------------- | ------------------------- | ------------------------------------------------------------------------------------------------------------ | -------- |
+| `icon`            | string                    | Icon to display (PrettyIcons only).                                                                          | Yes      |
+| `size`            | number \| string          | Width and height of the icon (default: 32).                                                                  | No       |
+| `width`           | number \| string          | Icon width; overrides `size` (default: `size`, then 32).                                                     | No       |
+| `height`          | number \| string          | Icon height; overrides `size` (default: `size`, then 32).                                                    | No       |
+| `color`           | string                    | Sets the `<svg>` `color` attribute. When omitted, the icon inherits the parent CSS color (`currentColor`).   | No       |
+| `className`       | string                    | Additional className (always includes `{icon-name}-icon`, e.g. `chevron-down-icon`).                         | No       |
+| `ariaLabel`       | string                    | Accessible label for screen readers. When omitted, the icon is treated as decorative.                        | No       |
+| `title`           | string                    | SVG title used as an accessible name. When omitted, the icon is treated as decorative.                       | No       |
+| other SVG props   | `SVGProps<SVGSVGElement>` | `style`, `onClick`, `id`, `data-*`, `aria-*`, `role`, ... are forwarded to the `<svg>` element.              | No       |
+| `ref`             | `Ref<SVGSVGElement>`      | Points to the rendered `<svg>` element (icons and `PrettyIcons` are `forwardRef` components).                | No       |
 
-Icons are decorative by default (`aria-hidden="true"`). Provide `ariaLabel` or `title` when the icon conveys meaning on its own.
+Icons are decorative by default (`aria-hidden="true"`). Provide `ariaLabel` or `title` when the icon conveys meaning on its own. Explicit `aria-*` and `role` props override these defaults.
+
+Icons use `currentColor`, so they follow the surrounding text color:
+
+```typescript
+<span style={{ color: "#FF0000" }}>
+  <ChevronDownIcon size={20} />
+</span>
+```
 
 
 ## Available Icons
@@ -314,8 +342,13 @@ Icons are decorative by default (`aria-hidden="true"`). Provide `ariaLabel` or `
 </tr>
 </table>
 
-All icons are sourced from [SVG Repo](https://www.svgrepo.com/) and you can find the icon page on the icon file inside `assets` folder.
+All icons are sourced from [SVG Repo](https://www.svgrepo.com/) and you can find the icon page in the first line (`<!-- Icon Link: ... -->`) of each file inside the `src/svg` folder.
 
+## Adding an icon
+
+1. Drop the SVG into `src/svg/` as `<icon-name>.svg` (kebab-case, e.g. `alarm-variant-1.svg`). Optionally make its first line `<!-- Icon Link: <url> -->` to keep the source page.
+2. Run `npm run generate:registry`. It optimizes the SVG with SVGO and generates `src/icons/<Name>Icon.tsx`, the registry, the exports and the `Icons` type.
+3. Commit the SVG together with the generated files.
 
 ## Contributing
 

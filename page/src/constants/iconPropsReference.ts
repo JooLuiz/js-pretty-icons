@@ -15,25 +15,32 @@ export const iconPropsReference: IconPropReferenceRow[] = [
     description: "Kebab-case icon key",
   },
   {
-    prop: "width",
-    type: "number",
+    prop: "size",
+    type: "number | string",
     defaultValue: "32",
     required: "No",
-    description: "Icon width in pixels",
+    description: "Icon width and height",
+  },
+  {
+    prop: "width",
+    type: "number | string",
+    defaultValue: "size ?? 32",
+    required: "No",
+    description: "Icon width; overrides size",
   },
   {
     prop: "height",
-    type: "number",
-    defaultValue: "32",
+    type: "number | string",
+    defaultValue: "size ?? 32",
     required: "No",
-    description: "Icon height in pixels",
+    description: "Icon height; overrides size",
   },
   {
     prop: "color",
     type: "string",
-    defaultValue: "#000000",
+    defaultValue: "inherits (currentColor)",
     required: "No",
-    description: "Icon stroke or fill color",
+    description: "Sets the svg color attribute; children use currentColor",
   },
   {
     prop: "className",
@@ -57,6 +64,21 @@ export const iconPropsReference: IconPropReferenceRow[] = [
     required: "No",
     description:
       "SVG title used as an accessible name. When omitted, the icon is treated as decorative.",
+  },
+  {
+    prop: "other SVG props",
+    type: "SVGProps<SVGSVGElement>",
+    defaultValue: "—",
+    required: "No",
+    description:
+      "style, onClick, id, data-*, aria-*, role, ... are forwarded to the svg element",
+  },
+  {
+    prop: "ref",
+    type: "Ref<SVGSVGElement>",
+    defaultValue: "—",
+    required: "No",
+    description: "Points to the rendered svg element",
   },
 ];
 

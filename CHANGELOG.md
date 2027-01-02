@@ -7,6 +7,40 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
 
 ## [Unreleased]
 
+## [1.0.0] - Unreleased
+
+### Breaking
+
+- Icons default to `currentColor` and inherit the parent CSS `color` instead of rendering `#000000`.
+- The `color` prop is applied through the `<svg>` `color` attribute; icon shapes use `currentColor`.
+- Icon modules moved from `assets/<Name>Icon/` to `icons/<Name>Icon`; deep imports of `dist/assets/...` no longer resolve.
+- Icon components and `PrettyIcons` are `forwardRef` components (objects, not plain functions).
+- The package has no default export; use `import { PrettyIcons } from "js-pretty-icons"`.
+- ESM files are `.mjs` (`dist/index.mjs`); CJS stays `.js` under `dist/cjs/`.
+- Deep imports outside `exports` (for example `js-pretty-icons/dist/...`) are blocked.
+
+### Added
+
+- `size` prop (`number | string`); `width` and `height` override it, and the default stays 32.
+- Any other SVG prop (`style`, `onClick`, `id`, `data-*`, `aria-*`, `role`, ...) is forwarded to the `<svg>`; explicit `aria-*` and `role` override the computed accessibility props.
+- `ref` support on every icon and on `PrettyIcons`, pointing to the `<svg>` element.
+- SVG sources in `src/svg/` as the single source of truth; `npm run generate:registry` runs SVGO and generates `src/icons/*Icon.tsx`, the registry, the exports and the `Icons` type.
+- Geometry fixture test proving the migration did not change any icon shape.
+- `js-pretty-icons/icons/<Name>Icon` subpath exports with named and default exports.
+- Per-format type declarations: `.d.mts` for `import`, `.d.ts` for `require`, one per module.
+- `npm run test:package` smoke test of the built package, run in CI.
+
+### Changed
+
+- Output targets ES2020 (native `const`, arrow functions, object spread).
+- `tslib` is no longer shipped or imported by the build output.
+
+### Fixed
+
+- `HeartIcon` used kebab-case `fill-rule`/`clip-rule` JSX attributes (React warning); they are now `fillRule`/`clipRule`.
+- `CartVariantTwoIcon` used an invalid `stroke-Linecap` attribute that browsers ignored; it is now `strokeLinecap`, so its round line caps apply.
+- `LocationVariantOneIcon` had the class `location-variation-1-icon`; it is now `location-variant-1-icon` like every other icon.
+
 ## [0.4.0] - 2026-06-11
 
 ### Added

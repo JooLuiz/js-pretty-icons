@@ -1,17 +1,33 @@
 {
   "name": "js-pretty-icons",
-  "version": "0.4.0",
+  "version": "1.0.0",
   "description": "JS Pretty Icons is a component library with a lot of beautiful and customizable icons, all of them from SVGRepo website.",
   "license": "MIT",
-  "main": "dist/cjs/index.js",
-  "module": "dist/index.js",
-  "types": "dist/index.d.ts",
+  "main": "./dist/cjs/index.js",
+  "module": "./dist/index.mjs",
+  "types": "./dist/cjs/index.d.ts",
   "exports": {
     ".": {
-      "types": "./dist/index.d.ts",
-      "import": "./dist/index.js",
-      "require": "./dist/cjs/index.js"
-    }
+      "import": {
+        "types": "./dist/index.d.mts",
+        "default": "./dist/index.mjs"
+      },
+      "require": {
+        "types": "./dist/cjs/index.d.ts",
+        "default": "./dist/cjs/index.js"
+      }
+    },
+    "./icons/*": {
+      "import": {
+        "types": "./dist/icons/*.d.mts",
+        "default": "./dist/icons/*.mjs"
+      },
+      "require": {
+        "types": "./dist/cjs/icons/*.d.ts",
+        "default": "./dist/cjs/icons/*.js"
+      }
+    },
+    "./package.json": "./package.json"
   },
   "sideEffects": false,
   "scripts": {
@@ -22,8 +38,9 @@
     "watch": "rollup -c --bundleConfigAsCjs --watch",
     "test": "jest",
     "test:coverage": "jest --coverage",
+    "test:package": "node scripts/test-package.mjs",
     "lint": "eslint src --ext .ts,.tsx --max-warnings=0",
-    "prepublish:check": "npm run generate:registry && npm run lint && npm run test:coverage && npm run build",
+    "prepublish:check": "npm run generate:registry && npm run lint && npm run test:coverage && npm run build && npm run test:package",
     "prepublishOnly": "npm run prepublish:check",
     "prepare": "husky"
   },
@@ -61,9 +78,11 @@
     "jsdom": "^29.0.1",
     "lint-staged": "^16.4.0",
     "react": "^19.0.0",
-    "rollup-plugin-dts": "^6.1.1",
+    "react-dom": "^19.3.1",
     "rollup": "^4.34.6",
+    "rollup-plugin-dts": "^6.1.1",
     "rollup-plugin-peer-deps-external": "^2.2.4",
+    "svgo": "^4.1.0",
     "ts-jest": "^29.4.6",
     "tslib": "^2.8.1",
     "typescript": "^5.7.3",

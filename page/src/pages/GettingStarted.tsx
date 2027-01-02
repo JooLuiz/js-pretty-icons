@@ -30,10 +30,10 @@ const GettingStartedPage = () => {
       <section className="docs-section">
         <h2>Usage patterns</h2>
         <article className="example-card">
-          <h3>PrettyIcons default import</h3>
+          <h3>PrettyIcons component</h3>
           <p>Use when the icon name is chosen at runtime.</p>
           <pre className="code-block">
-            <code>{`import PrettyIcons from "${siteMeta.packageName}";
+            <code>{`import { PrettyIcons } from "${siteMeta.packageName}";
 
 return (
   <PrettyIcons icon="chevron-down" color="#2563eb" ariaLabel="Expand section" />

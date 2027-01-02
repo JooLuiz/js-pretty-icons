@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import PrettyIcons, { SearchIcon, SettingsIcon } from "js-pretty-icons";
+import { PrettyIcons, SearchIcon, SettingsIcon } from "js-pretty-icons";
 
 import ExternalLinks from "../components/ExternalLinks";
 import InstallCommand from "../components/InstallCommand";
@@ -20,7 +20,7 @@ const HomePage = () => {
         <p className="hero-tag">JS Pretty Icons</p>
         <h1>Beautiful icons for React applications.</h1>
         <p>
-          Use the default `PrettyIcons` component for dynamic icon rendering or import any icon
+          Use the `PrettyIcons` component for dynamic icon rendering or import any icon
           component directly from the package.
         </p>
         <p className="hero-stats">{ICON_COUNT} icons available</p>
@@ -50,9 +50,9 @@ const HomePage = () => {
 
       <section className="examples-grid">
         <article className="example-card">
-          <h2>Default import usage</h2>
+          <h2>PrettyIcons usage</h2>
           <pre className="code-block">
-            <code>{`import PrettyIcons from "js-pretty-icons";
+            <code>{`import { PrettyIcons } from "js-pretty-icons";
 
 <PrettyIcons icon="bell" width={28} height={28} color="#2563eb" />`}</code>
           </pre>

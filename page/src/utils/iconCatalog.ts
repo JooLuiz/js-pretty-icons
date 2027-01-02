@@ -2,8 +2,9 @@ import * as prettyIconsExports from "js-pretty-icons";
 import type { ComponentType } from "react";
 
 export type IconComponentProps = {
-  width?: number;
-  height?: number;
+  size?: number | string;
+  width?: number | string;
+  height?: number | string;
   color?: string;
   className?: string;
   ariaLabel?: string;
@@ -47,13 +48,20 @@ export const formatHumanReadableName = (exportName: string) => {
     .replace(/\b[a-z]/g, (letter) => letter.toUpperCase());
 };
 
+const NON_ICON_EXPORTS = new Set(["PrettyIcons"]);
+
+// forwardRef components are objects tagged with $$typeof, not functions.
+const isComponentExport = (member: unknown) =>
+  typeof member === "function" ||
+  (typeof member === "object" && member !== null && "$$typeof" in member);
+
 export const buildIconPreviewItems = (): IconPreviewItem[] =>
   Object.keys(prettyIconsRecord)
-    .filter((exportName) => exportName !== "default")
+    .filter((exportName) => !NON_ICON_EXPORTS.has(exportName))
     .map((exportName) => {
       const exportedMember = prettyIconsRecord[exportName];
 
-      if (typeof exportedMember !== "function") {
+      if (!isComponentExport(exportedMember)) {
         return null;
       }
 
